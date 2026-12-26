@@ -165,22 +165,26 @@ bun run deploy --secrets-file .env.online
 
 網域會依 `site.ts` 自動設定。之後更新只要 `bun run deploy`，已經存好的密碼會沿用。這時它不會出現在輸出的清單裡，是正常的。
 
-## 8. 擋掉不需要的入口
+## 8. 只讓 Worker 連到資料庫
 
-管理頁和管理用的 API 從外面連不到。但資料庫的網址上還留著一個用密碼登入的入口，任何人都能拿來**猜管理員的密碼**。這條規則把它關掉。做好之前，請確定第 5 步的密碼夠長。
+網頁都是透過 Worker 連資料庫，沒有別人需要直接連它的網址。但那個網址是公開的，上面還有一個用密碼登入的入口，任何人都能拿來**猜管理員的密碼**。這條規則只留下 Worker 和健康檢查。
 
 Cloudflare dashboard → 你的網域 → **Security → WAF → Custom rules**，動作選 **Block**：
 
 ```
 http.host eq "event-api.example.com"
-and (starts_with(http.request.uri.path, "/api/auth/v1/") or starts_with(http.request.uri.path, "/_/"))
-and not http.request.uri.path in {"/api/auth/v1/oauth/oidc0/login" "/api/auth/v1/oauth/oidc0/callback" "/api/auth/v1/status" "/api/auth/v1/logout"}
+and http.request.uri.path ne "/api/healthcheck"
+and cf.worker.upstream_zone ne "example.com"
 ```
 
-設好之後確認一下，要看到 Cloudflare 的 `403`：
+- **第一行不能漏**：自訂規則管整個網域，漏了會連其他子網域一起擋掉。
+- 最後一行是你在 Cloudflare 上的網域，不是子網域。Worker 要和資料庫在同一個網域底下。
+
+設好之後確認一下。第一個要看到 Cloudflare 的 `403`，第二個要看到 `200`。再到網站上登出、登入一次：
 
 ```bash
-curl -i -X POST https://event-api.example.com/api/auth/v1/login
+curl -i https://event-api.example.com/api/auth/v1/status
+curl -i https://event-api.example.com/api/healthcheck
 ```
 
 ## 9. 檢查一遍
