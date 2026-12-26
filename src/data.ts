@@ -160,8 +160,12 @@ export async function ask<T>(path: string, init?: RequestInit): Promise<T> {
 
 /** Everything this person may see. Lists load when a page needs them, and again when the app comes back to the front. */
 export function createData(onSignedOut: () => void) {
+  let isOut = false;
+  // Several lists hear it at the same time
   const check = (e: unknown) => {
-    if (e instanceof Refused && e.message === "login") onSignedOut();
+    if (isOut || !(e instanceof Refused && e.message === "login")) return;
+    isOut = true;
+    onSignedOut();
   };
   const client = new QueryClient({
     queryCache: new QueryCache({onError: check}),

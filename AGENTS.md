@@ -30,6 +30,7 @@ bun run deploy     # the Worker
 - A migration that ran online is never edited. Add a new one.
 - `site.ts` is apart from `config.ts` because Cloudflare's plugin locks every file that `cloudflare.config.ts` imports.
 - Styles: HeroUI's documented parts, the theme in `src/theme.css`, Tailwind v4. Never build a class name from pieces.
+- One wheel for the whole site, in `index.html`. Whatever waits draws `<Loading />`, which only asks for it, so it keeps turning over several waits. A second wheel would flash.
 - Design: 320 px wide must work, nobody's name is cut, what loses something asks once more, the button that does it stands on the left, an error is said where the person looks.
 
 ## React and the React Compiler

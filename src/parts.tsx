@@ -1,7 +1,7 @@
 import type {ReactNode} from "react";
 
 import {Check, ChevronLeft, CircleExclamation} from "@gravity-ui/icons";
-import {Avatar, Button, Chip, Spinner} from "@heroui/react";
+import {Avatar, Button, Chip} from "@heroui/react";
 import {Component, useEffect, useRef} from "react";
 
 import {MARK_GROUPS} from "./marks.ts";
@@ -79,8 +79,8 @@ export const StateChip = ({children, tone}: {children: ReactNode; tone: keyof ty
 /** One thing in the middle of an otherwise empty page */
 export const Middle = ({children}: {children: ReactNode}) => <main className={`${PAGE} flex flex-col items-center justify-center text-center`}>{children}</main>;
 
-export const Wait = () => <Spinner aria-label="載入中" className="late mx-auto mt-14" size="lg" />;
-export const Loading = () => <Middle><Spinner aria-label="載入中" className="late" size="lg" /></Middle>;
+/** Asks for the wheel in index.html: the same one for every wait, so it never starts anew */
+export const Loading = () => <div className="loading" />;
 
 export const Back = ({onPress}: {onPress: () => void}) => <Button isIconOnly aria-label="返回" size="sm" variant="tertiary" onPress={onPress}><ChevronLeft /></Button>;
 
@@ -93,7 +93,7 @@ export const Opening = ({title, back, hasTabs}: {title?: string; back: string; h
       <div className={TOP}><Back onPress={() => goBack(back)} />{title && <h1 className="text-xl font-black">{title}</h1>}</div>
       {hasTabs && <div className="tabs__list-container mt-3 h-12" />}
     </header>
-    <Wait />
+    <Loading />
   </div>
 );
 

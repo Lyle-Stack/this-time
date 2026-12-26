@@ -14,7 +14,7 @@ import {useFresh, useNow, useWork} from "./data.ts";
 import {Find, Paged, useFind} from "./find.tsx";
 import {useHere} from "./inside.tsx";
 import {Again, Decide} from "./manage.tsx";
-import {BAR, Back, CARD, CARDS, Empty, Failed, GroupMark, HEAD, PAGE, Person, Said, StateChip, TOP, Wait} from "./parts.tsx";
+import {Back, BAR, CARD, CARDS, Empty, Failed, GroupMark, HEAD, Loading, PAGE, Person, Said, StateChip, TOP} from "./parts.tsx";
 import {go, goBack, told} from "./route.ts";
 import {after, Confirm, Sheet, While} from "./sheet.tsx";
 
@@ -87,7 +87,7 @@ export function Owner() {
           </Tabs.List></Tabs.ListContainer>
         </Tabs>
       </header>
-      {!isReady ? <Wait /> : (
+      {!isReady ? <Loading /> : (
         <main className="flex flex-1 flex-col gap-4 pt-3 pb-[calc(2rem+var(--safe-b))]">
           <Said error={work.error}>{said}</Said>
           {isFull && <p className="rounded-[22px] bg-(--pouf-panel-warning) p-4 text-[14.5px] leading-[21px]"><b className="block text-[15px] font-black">已經有 {CONFIG.maxGroups} 個團體，不能再核准</b>停用的也算。這個上限只能在設定檔改。</p>}

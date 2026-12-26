@@ -15,7 +15,7 @@ import {useFresh, useNow, useWork} from "./data.ts";
 import {useEvents} from "./events.tsx";
 import {HostMenu, LogSheet, NoticeSheet, StopDialog} from "./hosting.tsx";
 import {useHere} from "./inside.tsx";
-import {BAR, Back, Face, Failed, Notice, Opening, PAGE, Person, photoUrl, Said, StateChip, TOP, Wait} from "./parts.tsx";
+import {Back, BAR, Face, Failed, Loading, Notice, Opening, PAGE, Person, photoUrl, Said, StateChip, TOP} from "./parts.tsx";
 import {NameSheet} from "./people.tsx";
 import {go, goBack, staying, told} from "./route.ts";
 import {ShareSheet} from "./share.tsx";
@@ -277,7 +277,7 @@ function EventView({event: e, group}: {event: Mine; group: Group}) {
             {isDone && <StateChip tone="yellow">{e.canceled ? "已取消" : "已結束"}</StateChip>}
           </div>
         </div>
-        {!isReady ? <Wait /> : (
+        {!isReady ? <Loading /> : (
           <>
             {can === "gap" && (
               <div className={WARN}>

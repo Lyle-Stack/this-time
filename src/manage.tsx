@@ -19,7 +19,7 @@ import {EventCard, useEvents} from "./events.tsx";
 import {Find, Paged, useFind} from "./find.tsx";
 import {ROLE} from "./groups.tsx";
 import {useHere} from "./inside.tsx";
-import {BAR, Back, CARD, CARDS, Empty, Failed, GroupMark, HEAD, PAGE, Person, Said, TOP, Wait} from "./parts.tsx";
+import {Back, BAR, CARD, CARDS, Empty, Failed, GroupMark, HEAD, Loading, PAGE, Person, Said, TOP} from "./parts.tsx";
 import {goBack, told} from "./route.ts";
 import {settingsOf, SettingsTab} from "./settings.tsx";
 import {Confirm, Sheet, While} from "./sheet.tsx";
@@ -361,7 +361,7 @@ export function Manage({group}: {group: Group}) {
       <main className="flex flex-1 flex-col gap-4 pt-3 pb-[calc(2rem+var(--safe-b))]">
         <div className="flex items-center gap-3 px-1"><GroupMark mark={group.mark} photo={group.photo} /><p className="min-w-0"><b className="block text-[16px] leading-tight font-black wrap-anywhere">{group.grp_name}</b><span className="text-[13.5px] text-muted">{!group.mine ? "你用站長身分進來，不是成員" : `你是${ROLE[group.mine.role]}${me.owner && group.mine.role !== "admin" ? "，也是站長" : ""}`}</span></p></div>
         <Said error={error}>{said}</Said>
-        {!isReady ? <Wait />
+        {!isReady ? <Loading />
           : tab === "review" ? <ReviewTab asking={asking} declined={declined} group={group} isBusy={isBusy} proposals={events.proposals} onDecide={decide} onSettings={isAdmin ? openSettings : undefined} />
           : tab === "members" ? <MembersTab blacks={banned.data} group={group} isBusy={isBusy} members={ranked} trusts={flags.data} onDo={doWhat} onSwitch={flip} />
           : <SettingsTab isAdmin={group.mine?.role === "admin"} isChanged={isChanged} members={ranked} s={s} set={set} waiting={asking.length} onHand={hand} />}

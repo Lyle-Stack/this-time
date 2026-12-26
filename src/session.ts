@@ -3,23 +3,19 @@ import type {Line} from "./line.ts";
 /** Whose session the cookies hold; LINE may have changed to somebody else since */
 const KEY = "signed-in";
 
-const isAlive = async (sub: string) => {
-  if (localStorage.getItem(KEY) !== sub) return false;
-  const res = await fetch("/api/auth/v1/status");
+export const isKnown = ({who}: Line) => !!who && localStorage.getItem(KEY) === who.sub;
 
-  return res.ok && !!((await res.json()) as {auth_token: string | null}).auth_token;
-};
-
-/** False means that LINE has to be asked again */
-export async function signIn({who, idToken}: Line): Promise<boolean> {
-  if (!who || !idToken) return false;
-  if (await isAlive(who.sub)) return true;
+/** "known" is only what this browser remembers: the first list tells whether the cookies still count, so nothing waits for a question of its own. "out" means that LINE has to be asked again. */
+export async function signIn(line: Line): Promise<"known" | "new" | "out"> {
+  const {who, idToken} = line;
+  if (!who || !idToken) return "out";
+  if (isKnown(line)) return "known";
   const res = await fetch("/line/session", {method: "POST", headers: {"content-type": "application/json"}, body: JSON.stringify({idToken})});
-  if (res.status === 401) return false;
+  if (res.status === 401) return "out";
   if (!res.ok) throw new Error(`Sign-in answered ${res.status}`);
   localStorage.setItem(KEY, ((await res.json()) as {sub: string}).sub);
 
-  return true;
+  return "new";
 }
 
 /** The cookies no longer count, so the next sign-in has to start from LINE */

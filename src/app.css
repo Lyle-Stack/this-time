@@ -28,7 +28,7 @@
   /* What can be done now, at the bottom of a page */
   .foot { @apply flex min-h-[76px] items-center gap-3 rounded-t-[28px] bg-surface pt-3.5 shadow-[0_-8px_24px_rgb(58_46_92/0.12)]; padding-inline: max(1.25rem, var(--in-l)) max(1.25rem, var(--in-r)); padding-bottom: max(1rem, var(--safe-b)) }
 }
-/* Only shows when it takes a while: a wheel for a blink is worse than none */
-.late { animation: late 1ms 300ms both }
-@keyframes late { from { visibility: hidden } }
+/* One wheel, in index.html, so it keeps turning from the first moment until a page stands, whatever loads one after the other. Later it only comes when something takes a while: a wheel for a blink is worse than none. A transition does not run on the first drawing, so there it shows at once. */
+#wheel { position: fixed; inset: 0; margin: auto; transition: visibility 0s 300ms }
+#root:not(:empty):not(:has(.loading)) ~ #wheel { visibility: hidden; transition: none; animation-play-state: paused }
 .sheet { margin-inline: auto; max-width: 48rem; padding-inline: max(1.5rem, var(--in-l)) max(1.5rem, var(--in-r)); padding-bottom: max(1.5rem, var(--safe-b)) }
