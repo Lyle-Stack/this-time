@@ -55,7 +55,7 @@ function MeMenu({group, onPost, onAsk}: {group?: Group; onPost?: () => void; onA
             {owner ? <Dropdown.Item id="owner" textValue="站長" onAction={() => go("/owner")}><House /><Label>站長</Label><Count n={news} /></Dropdown.Item> : null}
             {open?.mine ? <Dropdown.Item id="name" textValue="更改稱呼" onAction={() => onAsk("rename")}><PersonIcon /><Label>更改稱呼</Label></Dropdown.Item> : null}
             {open?.mine ? <Dropdown.Item id="leave" textValue="退出團體" onAction={() => onAsk("leave")}><PersonXmark /><Label>退出團體</Label></Dropdown.Item> : null}
-            <Dropdown.Item id="about" textValue="關於和授權" onAction={() => setAbout(true)}><CircleInfo /><Label>關於和授權</Label></Dropdown.Item>
+            <Dropdown.Item id="about" textValue="使用說明和關於" onAction={() => setAbout(true)}><CircleInfo /><Label>使用說明和關於</Label></Dropdown.Item>
             <Dropdown.Item id="logout" textValue="登出" onAction={() => onAsk("logout")}><ArrowRightFromSquare /><Label>登出</Label></Dropdown.Item>
           </Dropdown.Menu>
         </Dropdown.Popover>
