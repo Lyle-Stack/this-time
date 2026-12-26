@@ -1,0 +1,4 @@
+[test]
+# Starts a database in Docker, which takes a while the first time
+preload = ["./test/start.ts"]
+timeout = 60000

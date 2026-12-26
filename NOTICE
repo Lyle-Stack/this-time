@@ -1,0 +1,43 @@
+這次一起 (this-time)
+Copyright (C) 2026 Lyle-Stack
+
+This program is free software: you can redistribute it and/or modify it under
+the terms of the GNU Affero General Public License, version 3 only, as
+published by the Free Software Foundation. The full text is in LICENSE.
+
+This program is distributed in the hope that it will be useful, but WITHOUT ANY
+WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A
+PARTICULAR PURPOSE. See the GNU Affero General Public License for more details.
+
+
+Additional term under GNU AGPL version 3 section 7(b)
+
+This Program displays its Appropriate Legal Notices under "關於和授權" (About and
+license), in the menu and on the welcome page. Section 5(d) requires a work
+based on this Program to display such notices in its interactive user interfaces
+too. In them, this author attribution must be preserved:
+
+    這次一起 © 2026 Lyle-Stack
+
+You may add your own name and notices next to it.
+
+
+Additional permission under GNU AGPL version 3 section 7
+
+If you modify this Program, or any covered work, by linking or combining it
+with the LINE Front-end Framework SDK (@line/liff and the @liff packages it
+consists of) or with TrailBase (including trailbase-wasm), or a modified
+version of either, containing parts covered by the terms of the LINE Developers
+Agreement or of the Open Software License 3.0, the licensors of this Program
+grant you additional permission to convey the resulting work. Corresponding
+Source for a non-source form of such a combination need not include the source
+code of the LINE Front-end Framework SDK.
+
+
+Parts by others, under their own licenses
+
+src/theme.css   MIT, see src/theme.LICENSE
+src/fonts       SIL Open Font License 1.1, see src/fonts/LICENSE
+src/emoji       MIT, see src/emoji/LICENSE
+docs/shots      the photos inside the screenshots are from Unsplash, their
+                authors are named in README.md

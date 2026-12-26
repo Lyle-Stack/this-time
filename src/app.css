@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+@import "./theme.css";
+@layer base { html { scrollbar-width: none } body { min-height: 100dvh } }
+/* Nunito has no Chinese: name fonts that do have a real bold, on iPhone, Android and Windows */
+:root, .light { --font-sans: "Nunito Variable", "Nunito", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei UI", ui-rounded, system-ui, sans-serif }
+/* How far to stay from the screen's edges: at least --edge, and always clear of the notch, round corners and home bar; the empty sides of a wide screen count too */
+:root { --edge: 1rem; --safe-t: env(safe-area-inset-top, 0px); --safe-r: env(safe-area-inset-right, 0px); --safe-b: env(safe-area-inset-bottom, 0px); --safe-l: env(safe-area-inset-left, 0px); --side: max(0px, (100vw - 48rem) / 2); --in-l: calc(var(--safe-l) - var(--side)); --in-r: calc(var(--safe-r) - var(--side)); --pad-l: max(var(--edge), var(--in-l)); --pad-r: max(var(--edge), var(--in-r)) }
+@media (width >= 48rem) { :root { --edge: 1.5rem } }
+/* The whole card is one press target */
+@layer components { .event { @apply flex w-full gap-3.5 rounded-[28px] bg-surface p-3.5 pb-[20px] pl-4.5 text-left shadow-(--pouf-row) transition-transform outline-none active:translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-focus focus-visible:outline-solid } }
+/* The tick opens its own room, so the button grows instead of jumping */
+.tick { @apply grid overflow-hidden; width: 0; margin-inline-end: calc(var(--spacing) * -2); opacity: 0; scale: 0.4; transition: width 220ms ease-out, margin 220ms ease-out, opacity 160ms ease-out, scale 220ms ease-out }
+.tick > svg { margin: 0 }
+[data-selected="true"] > .tick { width: 1rem; margin-inline-end: -2px; opacity: 1; scale: 1 }
+@media (prefers-reduced-motion: reduce) { .tick { transition: none } }
+/* An event of several days: the line runs from cell to cell, round only where it starts and ends */
+.span-line { @apply absolute inset-x-0 -bottom-[2px] h-1 bg-(--pouf-purple-text) }
+.span-line[data-start] { @apply left-[22%] rounded-l-full }
+.span-line[data-end] { @apply right-[22%] rounded-r-full }
+@layer components {
+  .page { margin-inline: auto; min-height: 100dvh; max-width: 48rem; padding-inline: var(--pad-l) var(--pad-r) }
+  .bar, .bleed, .photos { margin-inline: calc(var(--pad-l) * -1) calc(var(--pad-r) * -1) }
+  .bar { @apply sticky top-0 z-10 bg-background; padding: calc(0.75rem + var(--safe-t)) var(--pad-r) 0 var(--pad-l) }
+  /* The first row of every top is as high as a face, so what stands under it does not move from page to page */
+  .top { @apply flex min-h-10 items-center gap-2 }
+  .photos { @apply flex snap-x snap-mandatory gap-3 overflow-x-auto; scrollbar-width: none; padding-inline: var(--pad-l) var(--pad-r); scroll-padding-inline: var(--pad-l) var(--pad-r) }
+  /* What can be done now, at the bottom of a page */
+  .foot { @apply flex min-h-[76px] items-center gap-3 rounded-t-[28px] bg-surface pt-3.5 shadow-[0_-8px_24px_rgb(58_46_92/0.12)]; padding-inline: max(1.25rem, var(--in-l)) max(1.25rem, var(--in-r)); padding-bottom: max(1rem, var(--safe-b)) }
+}
+/* Only shows when it takes a while: a wheel for a blink is worse than none */
+.late { animation: late 1ms 300ms both }
+@keyframes late { from { visibility: hidden } }
+.sheet { margin-inline: auto; max-width: 48rem; padding-inline: max(1.5rem, var(--in-l)) max(1.5rem, var(--in-r)); padding-bottom: max(1.5rem, var(--safe-b)) }

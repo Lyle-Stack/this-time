@@ -1,0 +1,549 @@
+/* The look, on top of HeroUI. Only what the screens of this app use: a new part of HeroUI brings its own rules along. Where it comes from: theme.LICENSE */
+
+/* Nunito, SIL Open Font License, see fonts/LICENSE */
+@font-face {
+  font-family: "Nunito Variable";
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("./fonts/nunito-latin-ext-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Nunito Variable";
+  font-display: swap;
+  font-weight: 200 1000;
+  src: url("./fonts/nunito-latin-wght-normal.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Text in the colour of danger has to be readable; the fill of a button stays pastel */
+@theme inline {
+  --text-color-danger: var(--pouf-danger-text);
+  --ring-color-danger: var(--pouf-field-invalid);
+}
+
+@layer theme {
+  :root,
+  .light {
+    color-scheme: light;
+    --pouf-bg: #f0e9ff;
+    --pouf-surface: #ffffff;
+    --pouf-ink: #3a2e5c;
+    --pouf-muted: #71609b;
+    --pouf-purple: #c9a8ff;
+    --pouf-pink: #ffb3d1;
+    --pouf-blue: #9ec8ff;
+    --pouf-mint: #a8f0d0;
+    --pouf-yellow: #ffe58a;
+    --pouf-orange: #ffb38a;
+    --pouf-radius-card: 32px;
+    --pouf-radius-control: 20px;
+    --pouf-radius-blob: 24px;
+    /* The coloured edge along the bottom */
+    --pouf-lip: 10px;
+    --pouf-lip-row: 6px;
+
+    --pouf-card: inset 0 calc(-1 * var(--pouf-lip)) 0 color-mix(in srgb, var(--pouf-purple) 35%, transparent), inset 0 6px 0 rgb(255 255 255 / 0.9), 0 20px 40px color-mix(in srgb, var(--pouf-ink) 15%, transparent);
+    --pouf-row: inset 0 calc(-1 * var(--pouf-lip-row)) 0 color-mix(in srgb, var(--pouf-purple) 30%, transparent), inset 0 4px 0 rgb(255 255 255 / 0.9), 0 8px 18px color-mix(in srgb, var(--pouf-ink) 10%, transparent);
+    --pouf-tone-panel: inset 0 calc(-1 * var(--pouf-lip)) 0 rgb(0 0 0 / 0.06), inset 0 6px 0 rgb(255 255 255 / 0.5), 0 14px 30px color-mix(in srgb, var(--pouf-ink) 16%, transparent);
+    --pouf-panel-accent: color-mix(in oklab, var(--pouf-purple) 60%, var(--pouf-surface));
+    --pouf-panel-success: color-mix(in oklab, var(--pouf-mint) 72%, var(--pouf-surface));
+    --pouf-panel-warning: color-mix(in oklab, var(--pouf-yellow) 72%, var(--pouf-surface));
+    --pouf-soft-default: color-mix(in oklab, var(--pouf-purple) 42%, var(--pouf-surface));
+    /* What can be pressed or typed in is a step lighter than any box */
+    --pouf-control: var(--pouf-surface);
+    --pouf-quiet-fill: color-mix(in oklab, var(--pouf-purple) 52%, var(--pouf-surface));
+    --pouf-on-tone-muted: color-mix(in oklab, var(--pouf-ink) 84%, var(--pouf-surface));
+    --pouf-purple-text: oklch(from var(--pouf-purple) 0.45 0.16 h);
+    --pouf-field-focus: color-mix(in oklab, var(--pouf-purple) 72%, var(--pouf-ink));
+    --pouf-danger-text: oklch(from var(--pouf-orange) 0.46 0.15 calc(h - 14));
+    --pouf-field-invalid: var(--pouf-danger-text);
+    --pouf-bead: inset 0 -3px 0 rgb(0 0 0 / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.45), 0 4px 8px color-mix(in srgb, var(--pouf-ink) 18%, transparent);
+    --pouf-bead-inset: inset 0 -3px 0 rgb(0 0 0 / 0.12), inset 0 2px 0 rgb(255 255 255 / 0.35);
+    /* The white bead of a switch */
+    --pouf-thumb: inset 0 -3px 0 rgb(0 0 0 / 0.12), 0 4px 8px color-mix(in srgb, var(--pouf-ink) 20%, transparent);
+    /* The ring lies on top, or the light would cut it open */
+    --pouf-field-small: inset 0 0 0 2px color-mix(in srgb, var(--pouf-purple) 50%, transparent), inset 0 -4px 0 rgb(0 0 0 / 0.06), inset 0 4px 0 rgb(255 255 255 / 0.5);
+    --pouf-field: inset 0 -4px 0 rgb(0 0 0 / 0.06), inset 0 4px 0 rgb(255 255 255 / 0.7), inset 0 0 0 2px color-mix(in srgb, var(--pouf-purple) 32%, transparent);
+
+    /* HeroUI's own names */
+    --font-weight-medium: 600;
+    --radius: calc(var(--pouf-radius-control) / 3);
+    --background: var(--pouf-bg);
+    --foreground: var(--pouf-ink);
+    --muted: color-mix(in oklab, var(--pouf-muted) 70%, var(--pouf-ink));
+    --surface: color-mix(in oklab, var(--pouf-purple) 14%, var(--pouf-surface));
+    --surface-foreground: var(--pouf-ink);
+    --surface-tertiary: color-mix(in oklab, var(--pouf-purple) 38%, var(--pouf-surface));
+    --overlay: var(--surface);
+    --overlay-foreground: var(--pouf-ink);
+    --overlay-shadow: var(--pouf-card);
+    --backdrop: color-mix(in srgb, var(--pouf-ink) 35%, transparent);
+    --default: color-mix(in oklab, var(--pouf-purple) 31%, var(--pouf-surface));
+    --default-foreground: var(--pouf-ink);
+    --default-hover: color-mix(in oklab, var(--pouf-purple) 42%, var(--pouf-surface));
+    --accent: var(--pouf-purple);
+    --accent-hover: var(--accent);
+    --accent-foreground: var(--pouf-ink);
+    --accent-soft: color-mix(in oklab, var(--accent) 38%, transparent);
+    --accent-soft-hover: color-mix(in oklab, var(--accent) 50%, transparent);
+    --accent-soft-foreground: var(--pouf-purple-text);
+    --success: var(--pouf-mint);
+    --success-hover: var(--success);
+    --success-foreground: var(--pouf-ink);
+    --warning: var(--pouf-yellow);
+    --warning-foreground: var(--pouf-ink);
+    --danger: var(--pouf-pink);
+    --danger-foreground: var(--pouf-ink);
+    --segment: var(--pouf-purple);
+    --segment-foreground: var(--pouf-ink);
+    --fill: color-mix(in oklab, var(--pouf-purple) 20%, transparent);
+    --fill-hover: color-mix(in oklab, var(--pouf-purple) 30%, transparent);
+    --border: color-mix(in oklab, var(--pouf-purple) 55%, var(--pouf-surface));
+    --border-secondary: color-mix(in oklab, var(--pouf-purple) 75%, var(--pouf-surface));
+    --field-background: var(--pouf-control);
+    --field-foreground: var(--pouf-ink);
+    --field-placeholder: color-mix(in oklab, var(--pouf-muted) 88%, var(--pouf-ink));
+    --field-hover: color-mix(in oklab, var(--pouf-purple) 8%, var(--pouf-surface));
+    --field-focus: var(--field-background);
+    --field-radius: var(--pouf-radius-control);
+    --field-border-width: 0px;
+    --field-border: transparent;
+    --field-shadow: var(--pouf-field);
+    --focus: var(--pouf-ink);
+    --ring-offset-width: 3px;
+  }
+}
+
+@layer base {
+  body { font-weight: 600 }
+}
+
+@layer components {
+  .label { @apply font-extrabold }
+  /* The star of a field that has to be filled in is as dark as its label */
+  .label::after { --pouf-danger-text: currentColor }
+  :is(.textfield, .select) {
+    > .label { @apply mb-1 ps-1 text-[13px] leading-5 font-black tracking-[0.6px] }
+    > .description { @apply mt-0.5 ps-1 }
+  }
+  .description { @apply text-[13px] font-semibold }
+  .field-error { @apply text-[13px] leading-5 font-extrabold text-danger }
+  /* React writes data-visible={false} as "false", which HeroUI takes for visible */
+  .field-error[data-visible="false"] { @apply h-0 opacity-0 }
+
+  :is(.input, .textarea, .search-field__group, .select__trigger, .number-field__group) {
+    min-height: 48px;
+    @apply font-bold shadow-field;
+
+    &::placeholder,
+    & ::placeholder { @apply font-semibold text-field-placeholder }
+  }
+  .input,
+  .textarea { @apply px-4 pt-3 pb-3.5 }
+  .search-field__input { @apply min-w-0 px-4 font-bold }
+  .select__trigger {
+    @apply items-center px-4 pt-3 pb-3.5;
+
+    &:has(.select__indicator) { @apply pe-10 }
+  }
+  .select__indicator { @apply end-4 }
+  /* A pill with a bead at each end */
+  .number-field__group:has(> .number-field__increment-button) { @apply rounded-full px-1.5 }
+  .number-field__input { @apply font-bold }
+  .number-field__group > :is(.number-field__increment-button, .number-field__decrement-button) {
+    @apply size-9 rounded-full border-0 bg-accent text-accent-foreground shadow-(--pouf-bead);
+    transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+    @apply motion-reduce:transition-none;
+
+    &:active,
+    &[data-pressed="true"] {
+      @apply bg-accent shadow-(--pouf-bead-inset);
+      transform: translateY(1px);
+    }
+    /* The bead's lip makes a centered icon look low */
+    > svg { transform: translateY(-1px) }
+  }
+  .number-field__group > .number-field__increment-button { @apply justify-self-end }
+  /* The browser's grip sits in the square corner, outside the round one. Draw it inside. */
+  .textarea::-webkit-resizer { background: linear-gradient(135deg, transparent 34%, var(--border-secondary) 34% 46%, transparent 46% 62%, var(--border-secondary) 62% 74%, transparent 74%) 0 0 / 9px 9px no-repeat }
+  .input:is(:focus, [data-focused="true"]),
+  .textarea:is(:focus, [data-focused="true"]),
+  :is(.search-field__group, .number-field__group):is(:focus-within, [data-focus-within="true"]) {
+    @apply ring-3 ring-(--pouf-field-focus) ring-inset;
+    /* While someone types in a wrong field it shows where they are; the words below still say what is wrong */
+    --pouf-field-invalid: var(--pouf-field-focus);
+  }
+  :is(.input, .textarea, .number-field__group)[data-invalid="true"][data-invalid="true"],
+  .select:is([data-invalid="true"], [aria-invalid="true"]) .select__trigger {
+    @apply ring-3 ring-danger ring-offset-0 outline-none ring-inset;
+
+    &:is(:focus, :focus-within, [data-focused="true"], [data-focus-within="true"]) { @apply ring-3 ring-danger ring-inset }
+  }
+
+  .button,
+  .toggle-button {
+    --press: 1;
+    --lip: color-mix(in srgb, var(--pouf-purple) 60%, transparent);
+    --light: rgb(255 255 255 / 0.6);
+    height: 48px;
+    @apply text-[15px] leading-none font-black;
+    --cushion: inset 0 calc(-1 * var(--pouf-lip-row) * var(--press)) 0 var(--lip), inset 0 calc(4px * var(--press)) 0 var(--light), 0 calc(8px * var(--press)) calc(16px * var(--press)) color-mix(in srgb, var(--pouf-ink) 20%, transparent);
+    @apply shadow-(--cushion);
+    transition: transform 120ms var(--ease-out), background-color 100ms var(--ease-out), box-shadow 120ms var(--ease-out);
+    @apply motion-reduce:transition-none;
+
+    &:active,
+    &[data-pressed="true"]:not([aria-expanded="true"]) {
+      --press: 0.5;
+      transform: translateY(2px);
+    }
+    &:disabled,
+    &[data-disabled="true"],
+    &[aria-disabled="true"] { --press: 0.5 }
+  }
+  .button { @apply px-6 }
+  /* Only the height changes, never the colour */
+  .button:where(:not(.button--ghost)) {
+    --button-bg-hover: var(--button-bg);
+    --button-bg-pressed: var(--button-bg);
+  }
+  .button--sm {
+    height: 38px;
+    border-radius: 14px;
+    @apply px-4 text-[13px];
+
+    &.button--icon-only { width: 38px; @apply p-0 }
+  }
+  .button--lg { height: 56px; @apply px-8 text-[17px] }
+  .button--secondary {
+    --button-bg: var(--pouf-control);
+    --button-fg: var(--foreground);
+  }
+  .button--danger-soft {
+    --button-bg: color-mix(in oklab, var(--pouf-orange) 48%, var(--pouf-control));
+    --button-fg: var(--pouf-danger-text);
+    --lip: color-mix(in srgb, var(--pouf-orange) 70%, transparent);
+  }
+  .button--mint {
+    --button-bg: var(--pouf-mint);
+    --button-fg: var(--pouf-ink);
+  }
+  /* Nothing at all until it is used, then white clay */
+  .button--ghost {
+    --button-bg-hover: var(--pouf-control);
+    --button-bg-pressed: var(--pouf-control);
+
+    &:not(:hover, :active, [data-hovered="true"], [data-pressed="true"]) { box-shadow: none }
+  }
+  .button--primary,
+  .button--danger,
+  .button--mint,
+  .toggle-button[data-selected="true"] {
+    --lip: rgb(0 0 0 / 0.15);
+    --light: rgb(255 255 255 / 0.35);
+  }
+
+  /* Off is white clay standing up. On is purple clay, pushed in. */
+  .toggle-button {
+    @apply px-5;
+    --toggle-button-bg: var(--pouf-control);
+    --toggle-button-bg-hover: var(--toggle-button-bg);
+    --toggle-button-bg-pressed: var(--toggle-button-bg);
+    --toggle-button-bg-selected: var(--accent);
+    --toggle-button-bg-selected-hover: var(--accent);
+    --toggle-button-bg-selected-pressed: var(--accent);
+    --toggle-button-fg-selected: var(--accent-foreground);
+
+    &[data-selected="true"] {
+      --press: 0.5;
+      transform: translateY(2px);
+    }
+  }
+  .toggle-button--sm {
+    height: 38px;
+    border-radius: 14px;
+    @apply px-4 text-[13px];
+  }
+  /* A group is one slab with a groove between the buttons. The one that is on sits lower, so it shows a wall on every side where another stands beside it. */
+  .toggle-button-group:not(.toggle-button-group--detached) {
+    @apply rounded-3xl;
+    box-shadow: 0 8px 16px color-mix(in srgb, var(--pouf-ink) 20%, transparent);
+
+    .toggle-button {
+      --start: 0px;
+      --end: 0px;
+      --wall: var(--lip);
+      --cushion: inset var(--start) 0 0 var(--wall), inset var(--end) 0 0 var(--wall), inset 0 calc(-1 * var(--pouf-lip-row)) 0 var(--lip), inset 0 4px 0 var(--light);
+      @apply rounded-none;
+
+      &:first-child { @apply rounded-s-3xl }
+      &:last-child { @apply rounded-e-3xl }
+      &:not(:last-child) { --end: -2px }
+      /* Text makes widths like 59.4px, so the buttons overlap by a pixel */
+      &:not(:first-child) { margin-inline-start: -1px }
+      &:is(:active, [data-pressed="true"], [data-selected="true"]) {
+        --wall: color-mix(in oklab, var(--pouf-ink) 16%, color-mix(in oklab, var(--pouf-purple) 45%, var(--toggle-button-bg)));
+        --cushion: inset var(--start) 0 0 var(--wall), inset var(--end) 0 0 var(--wall), inset 0 -2px 0 var(--wall), inset 0 4px 0 var(--wall);
+        z-index: 1;
+        transform: none;
+
+        &:not(:first-child) { --start: 3px }
+        &:not(:last-child) { --end: -3px }
+      }
+      &[data-selected="true"] { --wall: color-mix(in oklab, var(--pouf-ink) 16%, var(--accent)) }
+      &:not(:last-child):has(+ :is(:active, [data-pressed="true"], [data-selected="true"])) { --end: 0px }
+    }
+  }
+  .toggle-button-group__separator { display: none }
+
+  .avatar {
+    --avatar-radius: var(--pouf-radius-blob);
+    border-radius: var(--avatar-radius);
+    box-shadow: 0 3.2px 4.8px color-mix(in srgb, var(--pouf-ink) 22%, transparent), 0 8.8px 14.4px color-mix(in srgb, var(--pouf-ink) 26%, transparent);
+  }
+  .avatar__fallback {
+    @apply bg-accent font-black text-accent-foreground;
+    box-shadow: inset 0 4px 8px rgb(255 255 255 / 0.5), inset 0 -7px 11px rgb(0 0 0 / 0.06);
+  }
+  .avatar__fallback--purple { background-color: var(--pouf-purple) }
+  .avatar__fallback--pink { background-color: var(--pouf-pink) }
+  .avatar__fallback--blue { background-color: var(--pouf-blue) }
+  .avatar__fallback--mint { background-color: var(--pouf-mint) }
+  .avatar__fallback--yellow { background-color: var(--pouf-yellow) }
+  .avatar__fallback--orange { background-color: var(--pouf-orange) }
+
+  /* Flat: only what can be pressed is puffy */
+  .chip { @apply rounded-full font-black }
+  .chip--sm { @apply px-2 py-0.5 text-[11px] }
+  .chip--purple { --chip-bg: var(--pouf-purple) }
+  .chip--pink { --chip-bg: var(--pouf-pink) }
+  .chip--yellow { --chip-bg: var(--pouf-yellow) }
+  .chip--mint { --chip-bg: var(--pouf-mint) }
+  .chip--orange { --chip-bg: var(--pouf-orange) }
+  .chip:is(.chip--purple, .chip--pink, .chip--yellow, .chip--mint, .chip--orange) { --chip-fg: var(--pouf-ink) }
+  .badge { @apply border font-black }
+
+  .tabs__list-container {
+    background-color: var(--fill);
+    border-radius: calc(var(--pouf-radius-control) + 4px);
+    box-shadow: var(--field-shadow);
+  }
+  .tabs__tab {
+    @apply h-auto min-h-10 px-5 py-1.5 text-[14px] font-extrabold;
+    color: var(--pouf-on-tone-muted);
+
+    &[data-selected="true"] { @apply font-black }
+    @media (hover: hover) {
+      &:not([data-selected="true"]):not([data-disabled="true"]):hover,
+      &[data-hovered="true"]:not([data-selected="true"]):not([data-disabled="true"]) { @apply text-foreground opacity-100 }
+    }
+  }
+  .tabs__indicator { box-shadow: var(--pouf-bead) }
+
+  .alert {
+    @apply gap-3 px-4 pt-4;
+    padding-bottom: calc(var(--spacing) * 2.5 + var(--pouf-lip));
+    border-radius: calc(var(--pouf-radius-control) + 2px);
+  }
+  .alert__content { @apply h-auto self-center }
+  .alert__indicator { @apply size-9 shrink-0 rounded-full bg-(--pouf-control) p-0 shadow-(--pouf-bead) }
+  .alert__title { @apply text-[15px] font-black }
+  .alert--accent { background-color: var(--pouf-panel-accent) }
+  .alert--warning { background-color: var(--pouf-panel-warning) }
+  .alert:is(.alert--accent, .alert--warning) {
+    box-shadow: var(--pouf-tone-panel);
+
+    .alert__title,
+    .alert__indicator { @apply text-foreground }
+    .alert__description { @apply font-bold; color: var(--pouf-on-tone-muted) }
+  }
+
+  .dropdown__popover,
+  .select__popover {
+    border-radius: calc(var(--pouf-radius-control) + 6px);
+    padding-block: 3px var(--pouf-lip);
+  }
+  .menu-item,
+  .list-box-item {
+    @apply min-h-10 px-3 py-2 font-bold;
+    transition: transform 120ms var(--ease-out), box-shadow 120ms var(--ease-out);
+    @apply motion-reduce:transition-none;
+
+    &[data-focus-visible="true"] { @apply bg-default shadow-field }
+    @media (hover: hover) {
+      &:is(:hover, [data-hovered="true"]) { @apply shadow-field }
+    }
+  }
+
+  /* A picked option is the same purple as everything else that is on */
+  .list-box-item:is([data-selected="true"], [aria-selected="true"]) {
+    &,
+    &[data-focus-visible="true"] { @apply bg-accent text-accent-foreground shadow-(--pouf-bead-inset) }
+    @media (hover: hover) {
+      &:is(:hover, [data-hovered="true"]) { @apply bg-accent shadow-(--pouf-bead-inset) }
+    }
+  }
+  .list-box-item__indicator { @apply end-3 text-current }
+
+  .tag { @apply rounded-full px-3 py-1.5 font-extrabold shadow-(--pouf-bead) }
+
+  .skeleton { @apply rounded-lg bg-(--pouf-quiet-fill)/70 }
+  /* HeroUI's own band of light is the same lavender as the box */
+  .skeleton--shimmer::after { background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent) }
+
+  /* Off is a lavender well, on is mint clay; the thumb is a white bead in both */
+  .switch {
+    --switch-control-bg-hover: var(--surface-tertiary);
+    --switch-control-bg-checked: var(--success);
+    --switch-control-bg-checked-hover: var(--success);
+
+    .switch__control {
+      width: 60px;
+      height: 34px;
+      @apply rounded-full shadow-field;
+    }
+    &:is([aria-checked="true"], [data-selected="true"]) .switch__control { @apply shadow-(--pouf-bead-inset) }
+    .switch__thumb {
+      width: 28px;
+      height: 28px;
+      margin-inline-start: 3px;
+      --switch-thumb-offset: calc(100% - 34px);
+      @apply rounded-full bg-(--pouf-control) text-foreground;
+      box-shadow: var(--pouf-thumb);
+    }
+    &:is([aria-checked="true"], [data-selected="true"]) .switch__control .switch__thumb {
+      @apply relative bg-(--pouf-control) text-foreground;
+      margin-inline-start: 3px;
+      inset-inline-start: var(--switch-thumb-offset);
+      box-shadow: var(--pouf-thumb);
+    }
+  }
+  .switch__content,
+  .checkbox__content,
+  .radio__content { @apply font-extrabold }
+
+  .checkbox__control {
+    @apply size-7 rounded-[9px] shadow-(--pouf-field-small);
+
+    /* The fill lies over the control */
+    &::before {
+      @apply rounded-[9px];
+      box-shadow: var(--pouf-bead-inset);
+    }
+  }
+  .checkbox__indicator { @apply size-4 }
+  .checkbox [data-slot="checkbox-default-indicator--checkmark"] { @apply size-3.5 stroke-[3.5px] }
+  .checkbox:not([aria-checked="true"], [data-selected="true"]):has([data-slot="checkbox-content"][data-hovered="true"]) .checkbox__control { --checkbox-control-bg: var(--fill-hover) }
+
+  /* Off, the dot fills the whole control, so it carries the well */
+  .radio__control { @apply size-7 rounded-full shadow-none }
+  .radio__indicator:empty::before {
+    @apply rounded-full;
+    box-shadow: var(--pouf-field-small);
+  }
+  .radio[data-selected],
+  .radio:has([data-slot="radio-content"][aria-checked="true"]) {
+    .radio__control { @apply shadow-(--pouf-bead-inset) }
+    .radio__indicator:empty::before {
+      @apply bg-(--pouf-control);
+      box-shadow: 0 2px 4px color-mix(in srgb, var(--pouf-ink) 25%, transparent);
+    }
+  }
+  .radio > [data-slot="description"] { @apply ps-10 text-[13px] }
+
+  :is(.calendar, .range-calendar) {
+    :is(.calendar__heading, .range-calendar__heading) { @apply text-[15px] font-black }
+    :is(.calendar__header-cell, .range-calendar__header-cell) { @apply font-black }
+    :is(.calendar__nav-button, .range-calendar__nav-button) {
+      @apply size-8 rounded-xl bg-(--pouf-control) text-foreground shadow-[inset_0_-3px_0_var(--pouf-quiet-fill),0_3px_8px_rgb(0_0_0/0.12)];
+
+      &:active,
+      &[data-pressed="true"] { transform: translateY(1px) }
+      & + & { @apply ms-1.5 }
+    }
+  }
+  .calendar__cell {
+    @apply font-extrabold;
+
+    @media (hover: hover) {
+      &:is(:hover, [data-hovered="true"]):not([data-selected="true"]) { @apply shadow-field }
+    }
+    &[data-selected="true"] { @apply shadow-(--pouf-bead) }
+    &[data-selected="true"][data-outside-month="true"] { @apply shadow-none }
+  }
+  .range-calendar__cell {
+    /* The band breaks at the end of a week */
+    --radius: 0.875rem;
+
+    .range-calendar__cell-button { @apply font-extrabold }
+    @media (hover: hover) {
+      &:is(:hover, [data-hovered="true"]):not([data-selected="true"]) .range-calendar__cell-button { @apply shadow-field }
+    }
+    &:is([data-selection-start="true"], [data-selection-end="true"]):not([data-outside-month="true"]) .range-calendar__cell-button { @apply shadow-(--pouf-bead) }
+  }
+  /* A range that ends on the first day of a week, or starts on the last, has no band on that side to square off. The repeated attribute only lifts these above HeroUI's month edges. */
+  .range-calendar__cell[data-selected="true"][data-selection-end="true"][data-selection-end="true"][data-selection-end="true"]:is(td:first-child > *, [aria-disabled] + td > *) { @apply rounded-s-3xl }
+  .range-calendar__cell[data-selected="true"][data-selection-start="true"][data-selection-start="true"][data-selection-start="true"]:is(td:last-child > *, td:has(+ [aria-disabled]) > *) { @apply rounded-e-3xl }
+
+  @media (hover: hover) and (pointer: fine) {
+    .modal__backdrop--opaque,
+    .alert-dialog__backdrop--opaque,
+    .drawer__backdrop--opaque { @apply backdrop-blur-[2px] }
+  }
+  .modal__dialog,
+  .alert-dialog__dialog {
+    border-radius: var(--pouf-radius-card);
+    padding-bottom: calc(var(--spacing) * 6 + var(--pouf-lip));
+    @apply font-semibold;
+  }
+  .modal__heading,
+  .alert-dialog__heading,
+  .drawer__heading { @apply text-xl leading-7 font-black }
+  .drawer__dialog {
+    @apply font-semibold;
+
+    &[data-placement="bottom"] { border-radius: var(--pouf-radius-card) var(--pouf-radius-card) 0 0 }
+  }
+  .drawer__handle > [data-slot="drawer-handle-bar"] { @apply h-1.5 w-12 rounded-full bg-border }
+  .alert-dialog__icon {
+    @apply size-12;
+    border-radius: min(var(--pouf-radius-blob), 50%);
+    box-shadow: var(--pouf-bead);
+  }
+  .alert-dialog__icon--warning { @apply bg-warning text-warning-foreground }
+
+  /* Thin lines need a deep shade */
+  .spinner--accent { color: oklch(from var(--pouf-purple) 0.45 0.16 h) }
+
+  /* HeroUI fills the gap inside its focus ring with the page colour; an outline leaves it empty */
+  :is(.button, .toggle-button, .tag, .select__trigger, .menu-item, .list-box-item, .calendar__cell, .calendar__nav-button, .range-calendar__nav-button):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]),
+  .checkbox:has([data-slot="checkbox-content"][data-focus-visible="true"]) .checkbox__control.checkbox__control.checkbox__control,
+  .radio:has([data-slot="radio-content"][data-focus-visible="true"]) .radio__control.radio__control.radio__control,
+  .switch:has([data-slot="switch-content"][data-focus-visible="true"]) .switch__control,
+  .range-calendar__cell[data-focus-visible="true"][data-focus-visible="true"][data-focus-visible="true"][data-focus-visible="true"] .range-calendar__cell-button {
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+  .tabs__tab:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+    --tw-ring-shadow: 0 0 #0000;
+    --tw-ring-offset-shadow: 0 0 #0000;
+    outline: 2px solid var(--focus);
+    outline-offset: 1px;
+  }
+  :is(.menu-item, .list-box-item, .calendar__cell):is(:focus-visible:not([data-focused]), [data-focus-visible="true"]),
+  .range-calendar__cell[data-focus-visible="true"][data-focus-visible="true"][data-focus-visible="true"][data-focus-visible="true"] .range-calendar__cell-button { outline-offset: -2px }
+  /* A ring outside would cut across the neighbours */
+  .toggle-button-group:not(.toggle-button-group--detached) .toggle-button:is(:focus-visible:not([data-focused]), [data-focus-visible="true"]) {
+    outline: none;
+
+    &::after {
+      @apply pointer-events-none absolute rounded-2xl;
+      inset: 4px 4px var(--pouf-lip-row);
+      content: "";
+      border: 2px solid var(--focus);
+    }
+  }
+}

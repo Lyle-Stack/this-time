@@ -1,0 +1,102 @@
+# The address comes from site.ts: the Dockerfile puts it in
+email {}
+server {
+  application_name: "This Time"
+  site_url: "$SITE"
+  logs_retention_sec: 604800
+  # A picture has at most 200 KB
+  request_size_limit_bytes: 1048576
+}
+auth {
+  auth_token_ttl_sec: 3600
+  refresh_token_ttl_sec: 2592000
+  disable_password_auth: true
+  user_identifier: REQUIRE_USERNAME
+  oauth_providers: [{
+    key: "oidc0"
+    value {
+      provider_id: OIDC0
+      display_name: "LINE"
+      client_id: "trailbase"
+      auth_url: "$SITE/"
+      token_url: "$SITE/line/token"
+      user_api_url: "$SITE/line/user"
+      scopes: ["openid"]
+    }
+  }]
+}
+# Every night at 03:00 in Taipei a copy of the databases into backups/, the last five stay. Not the pictures: see docs/RUNBOOK.md.
+jobs {
+  system_jobs: [{ id: BACKUP schedule: "0 0 19 * * *" disabled: false }]
+}
+# Pages only read here. Every change goes through src/index.ts, which checks and writes in one step.
+# The view "may" says who may look into a group, and who of them runs it.
+record_apis: [
+  {
+    name: "me" table_name: "person" acl_authenticated: [READ]
+    read_access_rule: "_ROW_.id = _USER_.id"
+  },
+  {
+    name: "my_groups" table_name: "my_group" acl_authenticated: [READ]
+    read_access_rule: "_ROW_.user = _USER_.id"
+  },
+  {
+    name: "owned" table_name: "owned_group" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM person AS me WHERE me.id = _USER_.id AND me.owner = 1)"
+  },
+  # The site owner also while a group is stopped, to give it another admin
+  {
+    name: "members" table_name: "group_member" acl_authenticated: [READ] listing_hard_limit: 1024
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp) OR EXISTS (SELECT 1 FROM person AS me WHERE me.id = _USER_.id AND me.owner = 1)"
+  },
+  {
+    name: "invites" table_name: "invite" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND me.staff)"
+  },
+  {
+    name: "requests" table_name: "join_request" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND me.staff)"
+  },
+  {
+    name: "blacks" table_name: "black_list" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND me.staff)"
+  },
+  {
+    name: "my_application" table_name: "application" acl_authenticated: [READ]
+    read_access_rule: "_ROW_.user = _USER_.id"
+  },
+  # What a member proposed is for that member and for whoever says yes or no
+  {
+    name: "events" table_name: "group_event" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND (_ROW_.proposed = 0 OR me.staff OR me.user = _ROW_.host))"
+  },
+  {
+    name: "parties" table_name: "group_party" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND (_ROW_.proposed = 0 OR me.staff OR me.user = _ROW_.host))"
+  },
+  # What people filled in and who paid: for whoever runs the event, and everybody for themselves
+  {
+    name: "answers" table_name: "seat_answer" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND (me.staff OR me.user = _ROW_.host OR me.user = _ROW_.user))"
+  },
+  # Not for people on the waitlist
+  {
+    name: "notices" table_name: "event_notice" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND (me.staff OR me.user = _ROW_.host OR EXISTS (SELECT 1 FROM party AS p WHERE p.event = _ROW_.event AND p.user = me.user AND p.waits = 0)))"
+  },
+  {
+    name: "logs" table_name: "event_log" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND (me.staff OR me.user = _ROW_.host))"
+  },
+  # Never for a host who is only a member
+  {
+    name: "trusts" table_name: "member_trust" acl_authenticated: [READ]
+    read_access_rule: "EXISTS (SELECT 1 FROM may AS me WHERE me.user = _USER_.id AND me.grp = _ROW_.grp AND me.staff)"
+  },
+  {
+    name: "my_friends" table_name: "friend" acl_authenticated: [READ]
+    read_access_rule: "_ROW_.user = _USER_.id"
+  },
+  # The one thing a page writes here: our own code cannot write files. Nobody reads it back, /img/ shows the picture.
+  { name: "photos" table_name: "photo" acl_authenticated: [CREATE] create_access_rule: "_REQ_.user = _USER_.id AND _REQ_.id IS NULL AND _REQ_.made IS NULL" }
+]

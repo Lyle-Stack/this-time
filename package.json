@@ -1,0 +1,50 @@
+{
+  "name": "this-time",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "packageManager": "bun@1.4.4",
+  "scripts": {
+    "dev": "node dev/start.ts",
+    "build": "bun run typecheck && vite build",
+    "postinstall": "bun install --cwd server",
+    "typecheck": "tsc && tsc -p server",
+    "test": "bun test",
+    "push": "bun --env-file=.env.image dev/push.ts",
+    "deploy": "bun run build && cf deploy --prebuilt"
+  },
+  "dependencies": {
+    "@gravity-ui/icons": "2.25.0",
+    "@heroui/react": "3.2.9",
+    "@heroui/styles": "3.2.9",
+    "@internationalized/date": "3.12.4",
+    "@line/liff": "2.32.1",
+    "@tanstack/query-core": "5.108.9",
+    "@tanstack/query-db-collection": "1.5.5",
+    "@tanstack/react-db": "1.0.0-rc.1.10",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-image-crop": "12.0.1"
+  },
+  "devDependencies": {
+    "@babel/core": "7.29.21",
+    "@cloudflare/vite-plugin": "2.2.3",
+    "@rolldown/plugin-babel": "0.3.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@types/babel__core": "7.20.5",
+    "@types/bun": "1.5.0",
+    "@types/node": "^24",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.4.0",
+    "babel-plugin-react-compiler": "1.0.0",
+    "cf": "1.4.0",
+    "tailwindcss": "4.3.5",
+    "typescript": "7.1.2",
+    "vite": "8.4.6"
+  },
+  "trustedDependencies": [
+    "esbuild",
+    "workerd"
+  ]
+}

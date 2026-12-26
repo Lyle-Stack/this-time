@@ -1,0 +1,9 @@
+*
+!config.ts
+!site.ts
+!days.ts
+!rules.ts
+!worker/ticket.ts
+!server
+server/node_modules
+server/dist

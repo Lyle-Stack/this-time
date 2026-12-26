@@ -1,0 +1,25 @@
+# The database, for Coolify. Paste this there, with the address that `bun run push` prints in place of ${IMAGE:?}.
+# It asks for two variables: BRIDGE_SECRET, the same value as on Cloudflare, and SITE_OWNERS, the LINE
+# user ids of who runs the site (LINE console, channel, Your user ID). The R2_ ones are for the backup.
+services:
+  trail:
+    image: ${IMAGE:?}
+    restart: unless-stopped
+    expose: ["4000"]
+    # The admin page answers on its own port, which only the server itself can open
+    ports: ["127.0.0.1:4001:4001"]
+    volumes: ["traildepot:/app/traildepot"]
+    environment:
+      BRIDGE_SECRET: ${BRIDGE_SECRET:?}
+      SITE_OWNERS: ${SITE_OWNERS:?}
+      TRAIL_AUTH_OAUTH_PROVIDERS_OIDC0_CLIENT_SECRET: ${BRIDGE_SECRET:?}
+      R2_BUCKET: ${R2_BUCKET:-}
+      R2_ENDPOINT: ${R2_ENDPOINT:-}
+      R2_KEY_ID: ${R2_KEY_ID:-}
+      R2_SECRET: ${R2_SECRET:-}
+      # Without these, getting the server code ready takes 900 MB instead of 200
+      RAYON_NUM_THREADS: 2
+      MIMALLOC_PURGE_DELAY: 0
+      MALLOC_ARENA_MAX: 2
+volumes:
+  traildepot:

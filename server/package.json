@@ -1,0 +1,17 @@
+{
+  "name": "this-time-server",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "build": "vite build && jco componentize dist/index.js -w node_modules/trailbase-wasm/wit -o dist/server.wasm"
+  },
+  "dependencies": {
+    "trailbase-wasm": "0.6.0"
+  },
+  "devDependencies": {
+    "@bytecodealliance/jco": "1.44.0",
+    "vite": "8.4.6"
+  },
+  "trustedDependencies": ["esbuild"]
+}
