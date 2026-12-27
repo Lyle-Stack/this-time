@@ -31,4 +31,4 @@
 /* One wheel, in index.html, so it keeps turning from the first moment until a page stands, whatever loads one after the other. Later it only comes when something takes a while: a wheel for a blink is worse than none. A transition does not run on the first drawing, so there it shows at once. */
 #wheel { position: fixed; inset: 0; margin: auto; transition: visibility 0s 300ms }
 #root:not(:empty):not(:has(.loading)) ~ #wheel { visibility: hidden; transition: none; animation-play-state: paused }
-.sheet { margin-inline: auto; max-width: 48rem; padding-inline: max(1.5rem, var(--in-l)) max(1.5rem, var(--in-r)); padding-bottom: max(1.5rem, var(--safe-b)) }
+.sheet { margin-inline: auto; max-width: 48rem; padding-inline: max(1rem, var(--in-l)) max(1rem, var(--in-r)); padding-bottom: max(calc(1rem + var(--pouf-lip)), var(--safe-b)) }

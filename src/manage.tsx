@@ -351,9 +351,9 @@ export function Manage({group}: {group: Group}) {
         <Tabs key={isAdmin ? "admin" : "helper"} className="mt-3" selectedKey={tab} onSelectionChange={(k) => {setTab(k as Tab); setSaid(undefined); clear();}}>
           <Tabs.ListContainer>
             <Tabs.List aria-label="管理團體">
-              <Tabs.Tab className="px-1 whitespace-nowrap" id="review">待審核 {(isReady && waiting) || ""}<Tabs.Indicator /></Tabs.Tab>
-              <Tabs.Tab className="px-1 whitespace-nowrap" id="members">成員 {isReady ? people.data.length : ""}<Tabs.Indicator /></Tabs.Tab>
-              {isAdmin ? <Tabs.Tab className="px-1 whitespace-nowrap" id="settings">設定<Tabs.Indicator /></Tabs.Tab> : null}
+              <Tabs.Tab id="review">待審核 {(isReady && waiting) || ""}<Tabs.Indicator /></Tabs.Tab>
+              <Tabs.Tab id="members">成員 {isReady ? people.data.length : ""}<Tabs.Indicator /></Tabs.Tab>
+              {isAdmin ? <Tabs.Tab id="settings">設定<Tabs.Indicator /></Tabs.Tab> : null}
             </Tabs.List>
           </Tabs.ListContainer>
         </Tabs>
