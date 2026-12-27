@@ -297,7 +297,7 @@ flowchart LR
 ## 目前的限制
 
 - 只有繁體中文，時間固定是台灣時間。
-- 在 Android 的 LINE 裡實際用過，iPhone 還沒有。
+- 在 Android 和 iPhone 的 LINE 裡都實際用過。
 - 結束的活動保留 90 天，之後自動刪除。
 
 ## 授權和出處
